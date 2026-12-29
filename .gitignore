@@ -1,0 +1,18 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Environment & Secrets
+.env
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Database lokal (opsional; data runtime tidak perlu di-commit)
+*.db
+*.sqlite3

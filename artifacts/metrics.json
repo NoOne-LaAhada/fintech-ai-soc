@@ -1,0 +1,34 @@
+{
+  "model": "xgboost",
+  "n_train": 114645,
+  "n_test": 28662,
+  "n_features": 25,
+  "roc_auc": 0.9998822413723178,
+  "primary_threshold_0.5": {
+    "threshold": 0.5,
+    "precision": 0.9952830188679245,
+    "recall": 0.995923621540442,
+    "f1_score": 0.9956032171581769,
+    "fpr": 0.0009166284738135911,
+    "tn": 23979,
+    "fp": 22,
+    "fn": 19,
+    "tp": 4642
+  },
+  "high_severity_threshold_0.8": {
+    "threshold": 0.8,
+    "precision": 0.9978466838931955,
+    "recall": 0.9942072516627333,
+    "f1_score": 0.9960236432025793,
+    "fpr": 0.00041664930627890507,
+    "tn": 23991,
+    "fp": 10,
+    "fn": 27,
+    "tp": 4634
+  },
+  "graduated_policy": {
+    "low": "<0.50 (log)",
+    "medium": "0.50-0.80 (HITL)",
+    "high": ">0.80 (auto-block)"
+  }
+}

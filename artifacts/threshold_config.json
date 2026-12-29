@@ -1,0 +1,12 @@
+{
+  "low": 0.5,
+  "medium": 0.8,
+  "high": 0.8,
+  "suspicious_low_threshold": 0.0001,
+  "suspicious_keywords": ["slow", "scan", "brute", "nmap"],
+  "whitelist": [
+    "127.0.0.1",
+    "172.28.0.1",
+    "172.28.0.10"
+  ]
+}

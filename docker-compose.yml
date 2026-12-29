@@ -1,0 +1,96 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: lab-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - labnet
+
+  ai-engine:
+    build: ./services/ai-engine
+    container_name: lab-ai-engine
+    environment:
+      - ARTIFACTS_DIR=/app/artifacts
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "8001:8000"
+    depends_on:
+      - redis
+    networks:
+      - labnet
+
+  siem-lite:
+    build: ./services/siem-lite
+    container_name: lab-siem
+    ports:
+      - "8002:8000"
+    volumes:
+      - siem_data:/app/data
+    networks:
+      - labnet
+
+  soar:
+    build: ./services/soar
+    container_name: lab-soar
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - SIEM_URL=http://siem-lite:8000
+      - WHITELIST_PATH=/app/whitelist.json
+      - ROLLBACK_SECONDS=300
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./services/soar/whitelist.json:/app/whitelist.json:ro
+    depends_on:
+      - siem-lite
+    networks:
+      - labnet
+
+  ingestor:
+    build: ./services/ingestor
+    container_name: lab-ingestor
+    environment:
+      - AI_ENGINE_URL=http://ai-engine:8000/predict
+      - SIEM_URL=http://siem-lite:8000/alerts
+      - SOAR_URL=http://soar:8000/respond
+      - ARTIFACTS_DIR=/app/artifacts
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "8004:8000"
+    depends_on:
+      - ai-engine
+      - siem-lite
+      - soar
+    networks:
+      - labnet
+
+  victim:
+    image: alpine:3.19
+    container_name: lab-victim
+    command: >
+      sh -c "apk add --no-cache openssh-server python3 &&
+             mkdir -p /run/sshd &&
+             echo 'root:FintechLab2026!' | chpasswd &&
+             ssh-keygen -A &&
+             python3 -m http.server 8080 &
+             /usr/sbin/sshd -D"
+    ports:
+      - "2222:22"
+      - "8088:8080"
+    networks:
+      labnet:
+        ipv4_address: 172.28.0.10
+
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  siem_data:

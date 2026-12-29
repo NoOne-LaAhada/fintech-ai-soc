@@ -1,0 +1,45 @@
+{
+  "method": "SHAP_TreeExplainer",
+  "top_features": [
+    {
+      "feature": "Subflow Bwd Bytes",
+      "mean_abs_shap": 3.4272398948669434
+    },
+    {
+      "feature": "Fwd Header Length",
+      "mean_abs_shap": 0.9994961619377136
+    },
+    {
+      "feature": "Bwd Header Length",
+      "mean_abs_shap": 0.8016191124916077
+    },
+    {
+      "feature": "Total Length of Bwd Packets",
+      "mean_abs_shap": 0.743786633014679
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "mean_abs_shap": 0.6838997006416321
+    },
+    {
+      "feature": "Fwd IAT Std",
+      "mean_abs_shap": 0.5174264311790466
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "mean_abs_shap": 0.5144465565681458
+    },
+    {
+      "feature": "Flow IAT Max",
+      "mean_abs_shap": 0.3210694193840027
+    },
+    {
+      "feature": "Flow Duration",
+      "mean_abs_shap": 0.2880244553089142
+    },
+    {
+      "feature": "Fwd Header Length.1",
+      "mean_abs_shap": 0.23685848712921143
+    }
+  ]
+}

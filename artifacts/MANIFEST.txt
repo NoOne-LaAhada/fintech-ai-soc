@@ -1,0 +1,3 @@
+model_file=xgb_ids_model.json
+shap_ok=True
+rows_used=143307
