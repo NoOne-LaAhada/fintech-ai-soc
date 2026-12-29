@@ -28,5 +28,3 @@ Prototipe sistem keamanan siber berbasis AI 5 lapisan untuk infrastruktur API fi
 │   ├── siem-lite/           # Layer 4 (SQLite SIEM + Dashboard)
 │   └── soar/                # Layer 5 (Graduated Response + HITL + iptables)
 └── docker-compose.yml       # Orkestrasi 6 container pada labnet 172.28.0.0/24
-
-> Catatan: Ambil `<ALERT_ID>` secara otomatis dari respons `GET /blocked` (field `pending_hitl`), bukan ditulis harfiah. Di PowerShell gunakan `Invoke-RestMethod -Method POST`.
